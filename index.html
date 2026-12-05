@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Pesanan Cabai</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#c62828">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pesanan Cabai">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌶️ Daftar Pesanan Cabai</h1>
+    <p>Catat nama pemesan, lalu tekan tombol hijau kalau sudah diantar.</p>
+  </header>
+
+  <main>
+    <!-- FORM TAMBAH -->
+    <section class="kartu">
+      <h2>➕ Tambah Pesanan Baru</h2>
+      <form id="formPesanan" autocomplete="off">
+        <label for="nama" class="judul-isian">1. Nama Pemesan <span class="wajib">(wajib)</span></label>
+        <input type="text" id="nama" placeholder="Contoh: Bu Siti">
+
+        <p class="judul-isian">2. Jenis Cabai <span class="wajib">(wajib, pilih satu)</span></p>
+        <div class="pilihan-cabai">
+          <label class="opsi">
+            <input type="radio" name="jenis" value="Cabe Jablay">
+            <span>🌶️ Cabe Jablay</span>
+          </label>
+          <label class="opsi">
+            <input type="radio" name="jenis" value="Keriting">
+            <span>🌶️ Keriting</span>
+          </label>
+          <label class="opsi">
+            <input type="radio" name="jenis" value="Campur (Jablay + Keriting)">
+            <span>🌶️🌶️ Campur<br><small>(Jablay + Keriting)</small></span>
+          </label>
+        </div>
+
+        <label for="berat" class="judul-isian">3. Berat / Harga <span class="opsional">(boleh dikosongkan)</span></label>
+        <div class="tombol-cepat">
+          <button type="button" data-isi="¼ kg">¼ kg</button>
+          <button type="button" data-isi="½ kg">½ kg</button>
+          <button type="button" data-isi="1 kg">1 kg</button>
+          <button type="button" data-isi="Rp 10.000">Rp 10.000</button>
+          <button type="button" data-isi="Rp 20.000">Rp 20.000</button>
+        </div>
+        <input type="text" id="berat" placeholder="Atau ketik sendiri">
+
+        <p id="pesanSalah" class="pesan-salah" hidden></p>
+
+        <button type="submit" class="tombol-simpan">💾 SIMPAN PESANAN</button>
+      </form>
+    </section>
+
+    <!-- DAFTAR PERMINTAAN -->
+    <section class="kartu">
+      <h2>📋 Daftar Permintaan <span class="jumlah" id="jumlahPermintaan">0</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jenis Cabai</th>
+            <th>Berat / Harga</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="tabelPermintaan"></tbody>
+      </table>
+      <p class="kosong" id="kosongPermintaan">Belum ada pesanan. Silakan tambah di atas.</p>
+    </section>
+
+    <!-- SUDAH DIANTAR -->
+    <section class="kartu kartu-selesai">
+      <h2>✅ Sudah Diantar <span class="jumlah hijau" id="jumlahDiantar">0</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jenis Cabai</th>
+            <th>Berat / Harga</th>
+            <th>Diantar Jam</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="tabelDiantar"></tbody>
+      </table>
+      <p class="kosong" id="kosongDiantar">Belum ada yang diantar.</p>
+      <button type="button" id="hapusSemuaDiantar" class="tombol-hapus-semua" hidden>🗑️ Bersihkan Semua yang Sudah Diantar</button>
+    </section>
+  </main>
+
+  <div id="notif" class="notif" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
